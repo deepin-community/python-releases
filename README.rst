@@ -1,12 +1,30 @@
-.. image:: https://secure.travis-ci.org/bitprophet/releases.png?branch=master
-        :target: https://travis-ci.org/bitprophet/releases
+|version| |python| |license| |ci| |coverage|
+
+.. |version| image:: https://img.shields.io/pypi/v/releases
+    :target: https://pypi.org/project/releases/
+    :alt: PyPI - Package Version
+.. |python| image:: https://img.shields.io/pypi/pyversions/releases
+    :target: https://pypi.org/project/releases/
+    :alt: PyPI - Python Version
+.. |license| image:: https://img.shields.io/pypi/l/releases
+    :target: https://github.com/bitprophet/releases/blob/main/LICENSE
+    :alt: PyPI - License
+.. |ci| image:: https://img.shields.io/circleci/build/github/bitprophet/releases/main
+    :target: https://app.circleci.com/pipelines/github/bitprophet/releases
+    :alt: CircleCI
+.. |coverage| image:: https://img.shields.io/codecov/c/gh/bitprophet/releases
+    :target: https://app.codecov.io/gh/bitprophet/releases
+    :alt: Codecov
+
 
 What is Releases?
 =================
 
-Releases is a Python (2.7, 3.4+) compatible `Sphinx <http://sphinx-doc.org>`_
-(1.3+) extension designed to help you keep a source control friendly, merge
-friendly changelog file & turn it into useful, human readable HTML output.
+Releases is a `Sphinx <http://sphinx-doc.org>`_ extension designed to help you
+keep a source control friendly, merge friendly changelog file & turn it into
+useful, human readable HTML output. It's compatible with Python 3.6+, and may
+work on Sphinx versions as far back as 1.8.x, though 4.x and up are
+recommended and generally all we will support.
 
 Specifically:
 
@@ -23,7 +41,9 @@ Specifically:
 Some background on why this tool was created can be found in `this blog post
 <http://bitprophet.org/blog/2013/09/14/a-better-changelog/>`_.
 
-For more documentation, please see http://releases.readthedocs.io.
+For more documentation, please see http://releases.readthedocs.io. For a
+roadmap, see the maintainer's `roadmap page
+<http://bitprophet.org/projects#roadmap>`_.
 
 .. note::
     You can install the development version via ``pip install -e

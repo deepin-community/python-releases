@@ -3,9 +3,9 @@ Usage
 =====
 
 To use Releases, mimic the format seen in `its own changelog
-<https://raw.github.com/bitprophet/releases/master/docs/changelog.rst>`_ or in
+<https://raw.github.com/bitprophet/releases/main/docs/changelog.rst>`_ or in
 `Fabric's changelog
-<https://raw.github.com/fabric/fabric/master/sites/www/changelog.rst>`_.
+<https://raw.github.com/fabric/fabric/main/sites/www/changelog.rst>`_.
 Specifically:
 
 * Install ``releases`` and update your Sphinx ``conf.py`` to include it in the
@@ -13,8 +13,9 @@ Specifically:
 
     * Also set the ``releases_release_uri`` and ``releases_issue_uri`` top
       level options - they determine the targets of the issue & release links
-      in the HTML output. Both should have an unevaluated ``%s`` where the
-      release/issue number would go.
+      in the HTML output. Both must include a ``{number}`` slug (for use
+      with `str.format`) where the release/issue number should go; the older
+      ``%s`` style is also acceptable.
 
         * Alternately, if your project is hosted on Github, set the
           ``releases_github_path`` setting instead, to e.g.
@@ -40,6 +41,15 @@ Specifically:
           through and add bug/feature/support/etc roles.
         * See :ref:`the appropriate conceptual docs <unstable-prehistory>` for
           details on this behavior.
+    * If your development branch which is linked to for unreleased changelog
+      items, does not match the current default (``master`` as of version 2.0,
+      to be changed to ``main`` in 3.0), you may override it via
+      ``releases_development_branch``.
+    * Projects with a long history of major release versions may want to
+      specify which of them get 'unreleased' entries at the top of the
+      changelog; set ``releases_supported_versions`` to a list of major version
+      numbers, eg ``releases_supported_versions = [2, 3]`` to drop any "Next
+      1.x (feature|bugfix)" buckets.
 
 * Create a Sphinx document named ``changelog.rst`` containing a bulleted list
   somewhere at its topmost level.
