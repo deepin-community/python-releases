@@ -2,6 +2,43 @@
 Changelog
 =========
 
+- :release:`2.1.1 <2023-04-28>`
+- :release:`2.0.1 <2023-04-28>`
+- :bug:`-` Fix up an internal utility which monkeypatches a Sphinx/docutils
+  internal, so that it accepts arbitrary args/kwargs instead of exploding on
+  newer Sphinxes.
+- :release:`2.1.0 <2023-02-24>`
+- :feature:`-` Add a new configuration setting,
+  ``releases_supported_versions``, allowing you to limit how many "Next 1.x
+  feature release" (or bugfix, etc) sections appear at the top of your
+  changelog.
+- :feature:`-` Allow controlling the name of your development branch for source
+  code links (eg "Next 1.x feature release" section headers) via the new
+  ``releases_development_branch`` config option.
+- :release:`2.0.0 <2022-12-31>`
+- :bug:`- major` Changelog transformation sometimes failed to occur when
+  running under a 'single HTML file' Sphinx builder (eg ``singlehtml``), which
+  resulted in 'unknown node' errors. This has been fixed.
+- :support:`-` Administrivia overhaul: enhanced README, packaging metadata
+  cleaned up/expanded, CI moved to Circle-CI, renamed dev branch to ``main``,
+  and more besides.
+- :support:`-` The ``releases_release_uri``/``releases_issue_uri`` settings now
+  allow modern (``.format``/f-strings) string formatting, in addition to the
+  old ``%s``-based interpolation.
+- :support:`-` Dropped support for Python 2.7, Python 3.4, and Python 3.5, to
+  align slightly better with upstream (and ecosystem) EOLs.
+- :bug:`- major` Don't make tmpdirs in ``releases.util.make_app`` when being
+  given explicit directory args.
+- :support:`-` Dropped support for Sphinx <4. We tried to support 1.8+, but too
+  many transitive dependencies have clearly "moved on" and cause various cells
+  in the test matrix to fail hard.
+
+  .. warning::
+    This change is backwards incompatible if your Sphinx docs don't already
+    work on recent Sphinx versions.
+
+- :support:`-` Migrated the test suite to use ``pytest-relaxed`` (and thus
+  pytest) instead of ``spec``.
 - :release:`1.6.3 <2020-01-10>`
 - :support:`87 backported` (via :issue:`88`) Our upper Sphinx version limit was
   mostly defensive and at this point is just too old to even build on
